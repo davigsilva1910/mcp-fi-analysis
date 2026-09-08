@@ -2,8 +2,8 @@ service MyService {
 
   @Aggregation.ApplySupported: {
         Transformations: ['aggregate', 'groupby', 'filter'],
-        GroupableProperties: [ {Property: 'companyCode'}, {Property: 'fiscalYear'}, {Property: 'accountingDocument'}, {Property: 'documentType'}, 
-          {Property: 'documentDate'}, {Property: 'accountingDocument'}, {Property: 'postingDate'}, {Property: 'costCenter'}, {Property: 'glAccount'}, 
+        GroupableProperties: [ {Property: 'companyCode'}, {Property: 'fiscalYear'}, {Property: 'documentType'}, 
+          {Property: 'documentDate'}, {Property: 'accountingDocument'}, {Property: 'postingDate'}, {Property: 'postingYearMonth'}, {Property: 'costCenter'}, {Property: 'glAccount'}, 
             {Property: 'supplier'}, {Property: 'customer'}, {Property: 'currency'} ],
         AggregatableProperties: [ {Property: 'lineItem'}, {Property: 'itemText'}, {Property: 'amountInDocumentCurrent'} ]
   }

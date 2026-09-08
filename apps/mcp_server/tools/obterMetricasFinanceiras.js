@@ -30,7 +30,6 @@ export const obterMetricasFinanceiras = {
         currency: z.string().optional(),
         accountingDocument: z.string().optional(),
         top: z.number().int().min(1).max(1000).optional(),
-        orderby: z.string().optional(),
         aggregates: z.array(
             z.object({
                 field: z.enum([

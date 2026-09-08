@@ -114,5 +114,3 @@ export const GROUPBY_MAP = {
         field: "accountingDocument"
     }
 };
-
-
