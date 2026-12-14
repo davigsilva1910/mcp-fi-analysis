@@ -6,16 +6,18 @@ const rl = readline.createInterface({ input, output });
 
 console.log("Chat iniciado. Digite sua pergunta ou 'sair' para encerrar.\n");
 
+const history = [];
+
 while (true) {
   const userInput = await rl.question("Você: ");
 
   if (userInput.toLowerCase() === "sair") {
-    console.log("Encerrando chat...");
     break;
   }
 
   try {
-    const response = await callGemini(userInput);
+    const response = await callGemini(userInput, history);
+
     console.log("Gemini:", response, "\n");
   } catch (error) {
     console.error("Erro:", error.message);
