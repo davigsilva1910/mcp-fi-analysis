@@ -111,13 +111,21 @@ export const analisarDocumentos = {
             );
         }
 
+        // if (args.top) {
+        //     builder.top(args.top);
+
+        //     if (!args.orderby) {
+        //         builder.order("postingDate", "desc");
+        //     }
+
+        // }
+
         if (args.top) {
             builder.top(args.top);
 
-            if (!args.orderby) {
+            if (!args.orderby && !args.aggregates?.length && !args.groupBy?.length) {
                 builder.order("postingDate", "desc");
             }
-
         }
 
         builder.count();

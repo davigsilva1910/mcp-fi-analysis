@@ -2,7 +2,7 @@ function hasAggregate(url) {
   return url.includes("$apply") && url.includes("aggregate(");
 }
 
-export async function periodComparison(urlSoma1, urlSoma2) { 
+export async function periodComparison(urlSoma1, urlSoma2) {
   const [
     responseSoma1,
     responseSoma2
@@ -89,20 +89,20 @@ export async function documentComparison(url1, url2) {
     const diferenca = total1 - total2;
 
     return {
-    found: true,
-    comparacao: {
-      quantidadeDocumentos1: totalRecords1,
-      quantidadeDocumentos2: totalRecords2,
-      diferencaRecords: totalRecords1 - totalRecords2,
-      total1,
-      total2,
-      diferenca,
-      percentual:
-        totalRecords2 > 0
-          ? ((totalRecords1 - totalRecords2) / totalRecords2) * 100
-          : null
+      found: true,
+      comparacao: {
+        quantidadeDocumentos1: totalRecords1,
+        quantidadeDocumentos2: totalRecords2,
+        diferencaRecords: totalRecords1 - totalRecords2,
+        total1,
+        total2,
+        diferenca,
+        percentual:
+          totalRecords2 > 0
+            ? ((totalRecords1 - totalRecords2) / totalRecords2) * 100
+            : null
+      }
     }
-  }
   }
 
   return {
@@ -133,12 +133,10 @@ export async function getAnalysisDocuments(url) {
 
   const data = await response.json();
 
-  let records = 0;
-  if (url.includes("top")) {
-    records = data.value.length;
-  } else {
-    records = data['@odata.count'];
-  }
+  const records =
+    data["@odata.count"] ??
+    data.value?.length ??
+    0;
 
   return {
     found: true,

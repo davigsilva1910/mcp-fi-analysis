@@ -22,8 +22,9 @@ export async function dataValidation(anoInicial, anoFinal, mesInicial, mesFinal,
                 : getLastDayOfMonth(anoFim, mesFim)
         ); // Aqui passa o ano fim e o mes fim para calcular o último dia do mes
 
-    const dataInicio = `${anoInicial}${formatTwoDigits(mesIni)}${formatTwoDigits(diaIni)}`;
-    const dataFim = `${anoFim}${formatTwoDigits(mesFim)}${formatTwoDigits(diaFim)}`;
+    const dataInicio = `${anoInicial}-${formatTwoDigits(mesIni)}-${formatTwoDigits(diaIni)}`;
+
+    const dataFim = `${anoFim}-${formatTwoDigits(mesFim)}-${formatTwoDigits(diaFim)}`;
 
     // Verifica se foi passado o dia sem o mês
     if (diaInicial !== undefined && mesInicial === undefined) {
@@ -35,7 +36,7 @@ export async function dataValidation(anoInicial, anoFinal, mesInicial, mesFinal,
     }
 
     // Verifica se o ano inicial é maior que o ano final 
-    if (anoInicial > anoFinal) {
+    if (anoInicial > anoFim) {
         return {
             found: false,
             message: "Período inválido: Ano inicial não pode ser maior que ano final"
